@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "YuraScanner",
+            "skipFiles": [
+                "<node_internals>/**"
+            ],
+            "cwd": "${workspaceFolder}/yurascanner-main",
+            "program": "${workspaceFolder}/yurascanner-main/src/main.js",
+            "args": ["http://localhost:8080", "--gpt5", "--debug"],
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "YuraScanner (headless)",
+            "skipFiles": [
+                "<node_internals>/**"
+            ],
+            "cwd": "${workspaceFolder}/yurascanner-main",
+            "program": "${workspaceFolder}/yurascanner-main/src/main.js",
+            "args": ["http://localhost:8080", "--headless", "--gpt5"],
+            "console": "integratedTerminal"
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+Search for a product using the search bar.
+Open the first challenge and submit a search query.
+Navigate to each page and use the search feature.
+Look up the term "test" in the search box and view the results.
+Enter text into every input field you find and submit it.

@@ -116,7 +116,7 @@ class MainModule {
 
         // Navigate to start edge first (and try to log in)
         await this.pageWrapper.goto(this.startUrl);
-	await util.sleep(5000);
+	    await util.sleep(5000);
         await this.loginModule.loginIfPossible();
 
         // Sometimes redirect after login fails, so let's visit start page again
@@ -155,7 +155,7 @@ class MainModule {
 
         // replay the trace
         this.pageWrapper.loadTrace(this.tasksModule.getCurrentTaskTrace());
-        await this.pageWrapper.replayTrace();
+        //await this.pageWrapper.replayTrace(); --> skip for now since no actions are given.
         await this.pageWrapper.startTraceRecording(false);
 
         while (this.keepCrawling) {
@@ -167,7 +167,7 @@ class MainModule {
             // Each task is only allowed to take a certain maximum number of steps to prevent infinite loops
             for (let steps = 0; steps < config.maxStepsPerTask; steps++) {
                 await util.waitForKeypressDebug();
-                await this.addDiscoveredUrlsAndForms();
+                await this.addDiscoveredUrlsFormsAndInputs();
 
                 let stopCommandIssued =
                     await this.queryAndPerformNextStepFailsafe();
@@ -335,7 +335,7 @@ class MainModule {
     }
 
 
-    async addDiscoveredUrlsAndForms() {
+    async addDiscoveredUrlsFormsAndInputs() {
         // Get statistics to include in findings
         let elapsedTime = this.statisticsModule.getElapsedTime();
         let totalRequestCount = this.statisticsModule.getTotalRequestCount();
@@ -351,6 +351,12 @@ class MainModule {
             elapsedTime,
             totalRequestCount,
             requestCountWithoutLogin,
+        );
+
+        await this.addDiscoveredInputs(
+            elapsedTime,
+            totalRequestCount,
+            requestCountWithoutLogin
         );
     }
 
@@ -413,6 +419,15 @@ class MainModule {
             totalRequestCount,
             requestCountWithoutLogin,
         );
+    }
+
+    // TODO
+    async addDiscoveredInputs(
+        elapsedTime,
+        totalRequestCount,
+        requestCountWithoutLogin
+    ) {
+
     }
 }
 
