@@ -1,0 +1,7 @@
+services:
+  simple-xss:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./simple-xss-exploit:/usr/share/nginx/html:ro
