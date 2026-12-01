@@ -30,7 +30,13 @@ class LLMBridge {
         this.model = 'gpt-3.5-turbo';
         if (program.opts().gpt4) {
             this.model = 'gpt-4';
-        } else if (program.opts().model) {
+        } 
+        // default yurascanner options for gpt 3 and 4 have now been depricated --> add new option for gpt5
+        else if (program.opts().gpt5) {
+            this.model = 'gpt-5-mini';
+        }
+
+        else if (program.opts().model) {
             this.model = program.opts().model;
         }
 
