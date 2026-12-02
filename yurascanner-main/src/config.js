@@ -67,7 +67,7 @@ const apiTimeout = 90000;
  * The maximum number of steps a single task can take (to prevent infinite loops)
  * @type {number}
  */
-const maxStepsPerTask = 15;
+const maxStepsPerTask = 4;
 
 
 /**
