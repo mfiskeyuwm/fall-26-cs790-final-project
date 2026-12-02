@@ -55,9 +55,12 @@ class MainModule {
         // For estimating application coverage
         this.discoveredUrls = new Set();
         this.discoveredForms = new Set();
+        this.discoveredInputs = new Set();
         this.discoveredFormsFiltered = new Set();
+        this.discoveredInputsFiltered = new Set();
         this.urlOutputFilepath = util.getOutputFilepath("urls");
         this.formOutputFilepath = util.getOutputFilepath("forms");
+        this.inputOutputFilepath = util.getOutputFilepath("inputs");
 
         // Statistics (elapsed time, total request count)
         this.statisticsModule = new StatisticsModule(
@@ -155,7 +158,7 @@ class MainModule {
 
         // replay the trace
         this.pageWrapper.loadTrace(this.tasksModule.getCurrentTaskTrace());
-        //await this.pageWrapper.replayTrace(); --> skip for now since no actions are given.
+        await this.pageWrapper.replayTrace();
         await this.pageWrapper.startTraceRecording(false);
 
         while (this.keepCrawling) {
@@ -206,6 +209,7 @@ class MainModule {
             await this.attackModule.attack(
                 this.discoveredUrls,
                 this.discoveredForms,
+                this.discoveredInputs,
             );
             console.log(infoColor(
                 `[INFO] Attack phase finished! (Total elapsed time: ${this.statisticsModule.getElapsedTime()})`));
@@ -427,7 +431,27 @@ class MainModule {
         totalRequestCount,
         requestCountWithoutLogin
     ) {
+        let inputObjects = await this.pageWrapper.retryOnDestroyedContext(() => this.pageWrapper.collectDiscoveredInputs());
 
+        // Identify all new inputs
+        let newInputs = [];
+        for (let inputObject of inputObjects) {
+            let inputFiltered = Object.assign({}, inputObject);
+            inputFiltered.trace = undefined;
+            if (!this.discoveredInputsFiltered.has(inputFiltered)) {
+                this.discoveredInputsFiltered.add(inputFiltered);
+                this.discoveredInputs.add(inputObject);
+                newInputs.push(inputObject);
+            }
+        }
+        // Write new form objects to file
+        util.writeInputsToOutputFile(
+            this.inputOutputFilepath,
+            newInputs,
+            elapsedTime,
+            totalRequestCount,
+            requestCountWithoutLogin,
+        );
     }
 }
 

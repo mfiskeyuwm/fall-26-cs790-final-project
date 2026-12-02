@@ -10,7 +10,7 @@
             ],
             "cwd": "${workspaceFolder}/yurascanner-main",
             "program": "${workspaceFolder}/yurascanner-main/src/main.js",
-            "args": ["http://localhost:8080", "--gpt5", "--debug"],
+            "args": ["http://localhost:8080", "--autotask", "--gpt5"],
             "console": "integratedTerminal"
         },
         {
@@ -22,7 +22,7 @@
             ],
             "cwd": "${workspaceFolder}/yurascanner-main",
             "program": "${workspaceFolder}/yurascanner-main/src/main.js",
-            "args": ["http://localhost:8080", "--headless", "--gpt5"],
+            "args": ["http://localhost:8080", "--headless", "--autotask", "--gpt5"],
             "console": "integratedTerminal"
         }
     ]

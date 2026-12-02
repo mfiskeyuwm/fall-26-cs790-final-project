@@ -197,7 +197,7 @@ class PageWrapper {
             const currInnerText = item[0]
 
             // Filter out elements with innerTexts that are empty or are too long
-            if (currInnerText === '' || currInnerText.length > 50) {
+            if (currInnerText === '' || currInnerText.length > 60) {
                 return false
             } else {
                 // Only allow two elements with duplicate text each (e.g., a subcategory in a dashboard can have the same name as the main category)
@@ -443,6 +443,36 @@ class PageWrapper {
         }
 
         return formObjects
+    }
+
+    async collectDiscoveredInputs() {
+        let inputs = await this.page.$$('input:not(form input), textarea:not(form textarea)');
+        let inputObjects = [];
+        let trace = [...this.saveTrace()];
+
+        const skipTypes = ['submit', 'button', 'reset', 'image', 'file', 'checkbox', 'radio', 'hidden'];
+
+        for (let input of inputs) {
+            let inputObject = await input.evaluate((input) => {
+                return {
+                    id: input.id,
+                    name: input.name,
+                    type: input.type
+                }
+            });
+
+            if (inputObject === undefined || skipTypes.includes(inputObject.type)) {
+                continue;
+            }
+
+            inputObject.containingUrl = this.getUrl();
+            inputObject.xpath = await this.getXPath(input);
+
+            inputObject.trace = trace;
+            inputObjects.push(inputObject);
+        }
+
+        return inputObjects;
     }
 
 

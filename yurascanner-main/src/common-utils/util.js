@@ -104,6 +104,14 @@ function writeFormsToOutputFile(filepath, formObjects, elapsedTime, totalRequest
     }
 }
 
+function writeInputsToOutputFile(filepath, inputObjects, elapsedTime, totalRequestCount, requestCountWithoutLogin) {
+    let stream = fs.createWriteStream(filepath, {flags:'a+'});
+    for (let inputObject of inputObjects) {
+        stream.write(elapsedTime + ';' + totalRequestCount + ';' + requestCountWithoutLogin + ';'
+            + JSON.stringify(inputObject) + '\n');
+    }
+}
+
 function addBrowserConsoleListener(page) {
     // Here we can specify special keywords we want to listen to in the browser console
     let messageKeywords = [
@@ -132,5 +140,5 @@ function addBrowserConsoleListener(page) {
 
 module.exports = {
     checkUrlHostname, elementToText, collectEvents, waitForKeypress, waitForKeypressDebug, sleep,
-    getOutputFilepath, writeUrlsToOutputFile, writeFormsToOutputFile, addBrowserConsoleListener
+    getOutputFilepath, writeUrlsToOutputFile, writeFormsToOutputFile, writeInputsToOutputFile, addBrowserConsoleListener
 };
