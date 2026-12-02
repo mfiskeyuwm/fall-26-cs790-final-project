@@ -14,7 +14,7 @@ class Sensors {
     async updateAbstractPage() {
         // Collect page elements
         let clickableElements = await this.pageWrapper.retryOnDestroyedContext(() => this.pageWrapper.getUniqueClickables());
-        //let inputFields = await this.pageWrapper.getUniqueInputFields();
+        let inputFields = await this.pageWrapper.retryOnDestroyedContext(() => this.pageWrapper.getUniqueInputFields());
         let forms = await this.pageWrapper.retryOnDestroyedContext(() => this.pageWrapper.getForms());
 
         this.abstractPage = '';
@@ -26,10 +26,10 @@ class Sensors {
             this.abstractPage += await this.clickableToString(elem, id) + '\n';
         }
 
-        /*for (let elem of inputFields) {
+        for (let elem of inputFields) {
             let id = actionsMapping.addAction(elem, 'input');
-            this.pageRepresentation += await this.inputFieldToString(elem, id) + '\n';
-        }*/
+            this.abstractPage += await this.inputFieldToString(elem, id) + '\n';
+        }
 
         for (let form of forms) {
             let id = actionsMapping.addAction(form, 'form');
