@@ -321,6 +321,11 @@ class PageWrapper {
         return candidates[0];
     }
 
+    async getOriginalInputElem(inputObject) {
+        let candidates = await this.getElementsByXPath(inputObject.xpath);
+        return candidates[0];
+    }
+
 
     async submitForm(form) {
         await this.recordFormSubmission(form);

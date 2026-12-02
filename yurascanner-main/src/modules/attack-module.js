@@ -26,7 +26,7 @@ class AttackModule {
     }
 
 
-    async attack(urls, formObjects) {
+    async attack(urls, formObjects, inputObjects) {
         console.log(infoColor('[INFO] Starting attack phase!'));
 
         // TODO: Iterate over urls, visit them and track forms (?)
@@ -44,6 +44,17 @@ class AttackModule {
                 // If attacking in safe mode was unsuccessful, try aggressive mode
                 await this.pageWrapper.retryOnDestroyedContext(() => this.attackForm(formObject, false));
             }
+        }
+
+        let inputCounter = 0;
+
+        for (let inputObject of inputObjects) {
+            
+            console.log(strayInputAttackColor('Attacking input #', inputCounter));
+           
+            inputCounter += 1;
+
+            await this.pageWrapper.retryOnDestroyedContext(() => this.attackInput(inputObject));
         }
     }
 
@@ -79,6 +90,31 @@ class AttackModule {
         return false;
     }
 
+    async attackInput(inputObject) {
+        let payloadTemplates = this.getPayloadTemplates();
+
+        for (let payloadTemplate of payloadTemplates) {
+            // Navigate to the URL containing the input and check whether it is present
+            let input = await this.navigateToInput(inputObject);
+            if (!input) {
+                console.log(errorColor('[!] Could not find input!'));
+                return 'not found';
+            }
+
+            // Payload injection and form submission
+            await this.injectInputPayloads(inputObject, input, payloadTemplate);
+            await this.pageWrapper.submitInput(input);
+
+            // Inspect whether XSS was triggered
+            let attackSuccessful = await this.inspectAttack();
+            if (attackSuccessful) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 
     async navigateToForm(formObject) {
         await this.pageWrapper.goto(formObject.containingUrl);
@@ -93,6 +129,18 @@ class AttackModule {
         await this.pageWrapper.loadTrace(formObject.trace);
         await this.pageWrapper.replayTrace();
         return await this.pageWrapper.getOriginalFormElem(formObject);
+    }
+
+    async navigateToInput(inputObject) {
+        await this.pageWrapper.goto(inputObject.containingUrl);
+        await this.loginModule.loginIfPossible();
+
+        await this.pageWrapper.goto(this.startUrl);
+        await this.loginModule.loginIfPossible();
+        await this.pageWrapper.loadTrace(inputObject.trace);
+        await this.pageWrapper.replayTrace();
+        return await this.pageWrapper.getOriginalInputElem(inputObject);
+        
     }
 
 
@@ -147,7 +195,22 @@ class AttackModule {
         }
     }
 
+    async injectInputPayloads(inputObject, input, payloadTemplate) {
 
+        let {id, payload} = this.armPayloadTemplate(payloadTemplate);
+        let elemHTML = undefined;
+
+        let inputTypes = ['text', 'textarea', 'password', 'email'];
+
+        elemHTML = await this.injectPayload(input, payload, inputTypes);
+
+        if (elemHTML) {
+            console.log(strayInputAttackColor(`\t [ID #${id}] Injected payload ${payload}.`));
+            this.addLookupTableEntry(id, payload, {'inputObj': inputObject, 'elemHTML': elemHTML});
+        }
+
+    }
+    
     async injectPayload(formElem, payload, inputTypes) {
         let elemHTML = undefined;
 
