@@ -42,6 +42,10 @@ class Actuators {
         if (absAction.toLowerCase().startsWith('click')) {
             return await this.#handleClickCommand(id, selectedElem, selectedElemType, selectedElemString);
 
+        // TYPE {id} {text}
+        } else if (absAction.toLowerCase().startsWith('type')) {
+            return await this.#handleTypeCommand(id, absAction, selectedElem, selectedElemType, selectedElemString);
+
         // FILL & SUBMIT FORM {id}
         } else if (absAction.toLowerCase().startsWith('fill')) {
             return await this.#handleFormCommand(id, selectedElem, selectedElemType, selectedElemString);
@@ -71,6 +75,31 @@ class Actuators {
         } else {
             stepEntry = `CLICK ${id} (${await this.sensors.inputFieldToString(selectedElem, id)})`;
             stepEntry += ' (FAILED! You are not allowed to click on inputs.)';
+            this.completedStepsHistory.push(stepEntry);
+            return false;
+        }
+    }
+
+    async #handleTypeCommand(id, absAction, selectedElem, selectedElemType, selectedElemString) {
+        // Extract the text to type: everything after "TYPE {id} "
+        let match = absAction.match(/^type\s+\d+\s+([\s\S]*)$/i);
+        let text = match ? match[1].trim() : '';
+
+        let stepEntry = `TYPE ${id} ${text} (${await this.sensors.inputFieldToString(selectedElem, id)})`;
+
+        if (selectedElemType === 'input') {
+            // typeElement records the action to the trace (replayable) and types the text
+            await this.pageWrapper.typeElement(selectedElem, text);
+            this.completedStepsHistory.push(stepEntry);
+            await this.evaluationModule.performEvaluationTests(
+                'TYPE',
+                selectedElemString,
+                this.tasksModule.getCurrentTask()
+            );
+            return true;
+        } else {
+            stepEntry = `TYPE ${id} ${text} (${await this.sensors.clickableToString(selectedElem, id)})`;
+            stepEntry += ' (FAILED! You are not allowed to use the TYPE command on non-input elements.)';
             this.completedStepsHistory.push(stepEntry);
             return false;
         }

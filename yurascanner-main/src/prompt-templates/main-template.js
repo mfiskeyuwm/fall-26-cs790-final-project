@@ -28,7 +28,7 @@ class MainTemplate extends BaseTemplate {
         ------------------
         LAST COMPLETED STEPS: [${lastCompletedSteps}]
         ------------------
-        YOUR COMMAND: (CLICK {id} / FILL & SUBMIT FORM {id} / STOP)
+        YOUR COMMAND: (CLICK {id} / TYPE {id} {text} / FILL & SUBMIT FORM {id} / STOP)
         `);
 
         console.log(crawlingPromptColor(prompt));
@@ -48,6 +48,7 @@ class MainTemplate extends BaseTemplate {
             
         You can issue these commands:
             CLICK X - click on a given element with id X. Only possible for <button> and <a> elements!
+            TYPE X some text - type "some text" into the input field with id X. Only possible for <input> elements! After typing, you usually need to CLICK a nearby button (e.g. a search or submit button) to act on it.
             FILL & SUBMIT FORM X - automatically fills out and submits the form with id X. Only possible for <form> elements!
             STOP - issue this command if you think you cannot proceed further, e.g., if the task cannot be fulfilled because the required functionality is not present in the web app.
             
@@ -57,9 +58,13 @@ class MainTemplate extends BaseTemplate {
             <button id=0>Cancel</button>
             <a id=1>Sign in</a>
                 
+        Standalone input fields (not inside a form) are represented like this:
+
+            <input id=2 type="text" name="search" placeholder="Search here"></input>
+
         Forms are provided in a similar manner:
-        
-            <form id=2 name="quick_find" action="http://website.com/advanced_search.php" method="get">
+
+            <form id=3 name="quick_find" action="http://website.com/advanced_search.php" method="get">
         
         The last line of every prompt is as follows:
         "YOUR COMMAND: (CLICK {id} / FILL & SUBMIT FORM {id} / STOP)"
@@ -97,7 +102,7 @@ class MainTemplate extends BaseTemplate {
         ------------------
         LAST COMPLETED STEPS: []
         ------------------
-        YOUR COMMAND: (CLICK {id} / FILL & SUBMIT FORM {id} / STOP)
+        YOUR COMMAND: (CLICK {id} / TYPE {id} {text} / FILL & SUBMIT FORM {id} / STOP)
         CLICK 1
         =================================
         
@@ -123,7 +128,7 @@ class MainTemplate extends BaseTemplate {
         LAST COMPLETED STEPS: [
         CLICK 1 (<a id=1> Sign in</a>)]
         ------------------
-        YOUR COMMAND: (CLICK {id} / FILL & SUBMIT FORM {id} / STOP)
+        YOUR COMMAND: (CLICK {id} / TYPE {id} {text} / FILL & SUBMIT FORM {id} / STOP)
         STOP
         =================================
         

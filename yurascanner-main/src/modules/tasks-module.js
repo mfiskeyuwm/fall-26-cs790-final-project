@@ -96,13 +96,18 @@ class TasksModule {
 
     async getNewLabelsAndPush() {
         let clickables = await this.pageWrapper.retryOnDestroyedContext(() => this.pageWrapper.getUniqueClickables());
+        let currentUrl = this.pageWrapper.getUrl();
         let newLabels = [];
         for (let clickable of clickables) {
             let label = await util.elementToText(clickable);
+            // Dedup by label AND page URL, so structurally identical pages (e.g. several
+            // challenge pages that each have a "Search" button) are all explored instead of
+            // being collapsed into the first one by a shared label.
+            let key = `${label}@@${currentUrl}`;
             // nodejs doesn't support Set.difference :(
-            if (!this.actionLabels.has(label)) {
+            if (!this.actionLabels.has(key)) {
                 newLabels.push(label);
-                this.actionLabels.add(label);
+                this.actionLabels.add(key);
             }
         }
         return newLabels;

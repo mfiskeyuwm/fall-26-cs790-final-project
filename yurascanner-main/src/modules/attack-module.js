@@ -326,7 +326,8 @@ class AttackModule {
             `<a href="" jaekpot-attribute="${placeholder}">jaekpot</a>`,
             `x" jaekpot-attribute="${placeholder}" fix=" `,
             `x" onerror="xss(${placeholder})"`,
-            `</title></option><script>xss(${placeholder})</script>`
+            `</title></option><script>xss(${placeholder})</script>`,
+            `xss(${placeholder})`
         ];
     }
 

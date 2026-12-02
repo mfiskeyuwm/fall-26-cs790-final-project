@@ -90,6 +90,8 @@ class PageWrapper {
 
     async typeElement(element, text) {
         await this.recordType(element, text);
+        // Clear any existing value first, otherwise repeated TYPEs concatenate (item1item2item3...)
+        await element.evaluate((el) => { el.value = ''; });
         await element.type(text);
     }
     async clickElementNoNavigation(element) {
@@ -243,8 +245,10 @@ class PageWrapper {
 
 
     async getUniqueInputFields() {
-        let unfilteredInputs = await this.page.$$('input[type="text"], input[type="password"], input[type="email"],' +
-            'input[type="number"], textarea');
+        let unfilteredInputs = await this.page.$$(
+            'input[type="text"]:not(form input), input[type="password"]:not(form input),' +
+            'input[type="email"]:not(form input), input[type="number"]:not(form input),' +
+            'textarea:not(form textarea)');
 
         // Filter input fields which are obscured, invisible, read-only or disabled, since the LLM cannot use them anyway
         let filteredInputs = [];
@@ -365,6 +369,38 @@ class PageWrapper {
                 }
             }
         }
+    }
+
+    async submitInput(input) {
+        
+        if (input === undefined) {
+            return;
+        }
+        
+        let button = await this.getClosestButton(input);
+        if (button) {
+            try {
+                await this.clickElementNoNavigation(button);
+            } catch (e) {
+
+            }
+        }
+    }
+
+    async getClosestButton(input) {
+        const handle = await this.page.evaluateHandle((inputEl) => {
+            let node = inputEl.parentElement;
+            while (node) {
+                const btn = node.querySelector('button, input[type="submit"], input[type="button"]');
+                if (btn) {
+                    return btn;
+                }
+                node = node.parentElement;
+            }
+            return undefined;
+        }, input);
+
+        return handle.asElement() || undefined;
     }
 
 
