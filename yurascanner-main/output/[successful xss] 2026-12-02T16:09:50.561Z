@@ -1,0 +1,252 @@
+{
+	"payload": "<img src=\"x\" onerror=\"xss(606157)\">",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%201.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div/a"
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Search here\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%201.html"
+	]
+}
+{
+	"payload": "<img src=\"x\" onerror=\"xss(67676173)\">",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%201.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div/a"
+				],
+				[
+					"type",
+					[
+						"//*[@id=\"search\"]",
+						"cats"
+					]
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Search here\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%201.html"
+	]
+}
+{
+	"payload": "<a href=\"\" jaekpot-attribute=\"16668038\">jaekpot</a>",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%201.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div/a"
+				],
+				[
+					"type",
+					[
+						"//*[@id=\"search\"]",
+						"cats"
+					]
+				],
+				[
+					"click",
+					"/html/body/div/div/button"
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Search here\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%201.html"
+	]
+}
+{
+	"payload": "<a href=\"\" jaekpot-attribute=\"82416074\">jaekpot</a>",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%202.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div[2]/a"
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Search here\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%202.html"
+	]
+}
+{
+	"payload": "<a href=\"\" jaekpot-attribute=\"95519678\">jaekpot</a>",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%202.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div[2]/a"
+				],
+				[
+					"type",
+					[
+						"//*[@id=\"search\"]",
+						"content"
+					]
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Search here\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%202.html"
+	]
+}
+{
+	"payload": "<a href=\"\" jaekpot-attribute=\"16823932\">jaekpot</a>",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%202.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div[2]/a"
+				],
+				[
+					"type",
+					[
+						"//*[@id=\"search\"]",
+						"content"
+					]
+				],
+				[
+					"click",
+					"/html/body/div/div/button"
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Search here\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%202.html"
+	]
+}
+{
+	"payload": "xss(28069360)",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%203.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div[3]/a"
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Calculation : 2+3\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%203.html"
+	]
+}
+{
+	"payload": "xss(82432591)",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%203.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div[3]/a"
+				],
+				[
+					"type",
+					[
+						"//*[@id=\"search\"]",
+						"2+3"
+					]
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Calculation : 2+3\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%203.html"
+	]
+}
+{
+	"payload": "xss(94503868)",
+	"injectionPoint": {
+		"inputObj": {
+			"id": "search",
+			"name": "",
+			"type": "text",
+			"containingUrl": "http://localhost:8080/DOM/Level%203.html",
+			"xpath": "//*[@id=\"search\"]",
+			"trace": [
+				[
+					"click",
+					"/html/body/div/div/div[3]/a"
+				],
+				[
+					"type",
+					[
+						"//*[@id=\"search\"]",
+						"2+3"
+					]
+				],
+				[
+					"click",
+					"/html/body/div/div/button"
+				]
+			]
+		},
+		"elemHTML": "<input id=\"search\" type=\"text\" placeholder=\"Calculation : 2+3\" class=\"border p-2 flex-grow rounded\">"
+	},
+	"reflected": [
+		"http://localhost:8080/DOM/Level%203.html"
+	]
+}
